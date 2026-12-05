@@ -18,74 +18,74 @@ export interface NormalizedCandleInstance {
 }
 
 /**
- * Lightweight LatheGeometry procedural candle + antique brass saucer fallback
+ * Lightweight LatheGeometry procedural candle + gleaming sterling silver pedestal fallback
  * used automatically when GLB loading fails or times out.
  */
 export function createProceduralCandleTemplate(variant: 'tall' | 'short'): THREE.Group {
   const root = new THREE.Group();
   const isTall = variant === 'tall';
 
-  const waxHeight = isTall ? 1.05 : 0.72;
-  const waxRadius = isTall ? 0.22 : 0.27;
-  const dishRadius = isTall ? 0.38 : 0.42;
+  const stemTopY = isTall ? 0.46 : 0.32;
+  const waxHeight = isTall ? 0.98 : 0.72;
+  const waxRadius = isTall ? 0.24 : 0.29;
+  const dishRadius = isTall ? 0.36 : 0.4;
 
   const waxMat = new THREE.MeshStandardMaterial({
-    color: 0xdccbb0,
-    roughness: 0.68,
-    metalness: 0.04,
+    color: 0xf4ede0,
+    roughness: 0.54,
+    metalness: 0.02,
   });
-  const brassMat = new THREE.MeshStandardMaterial({
-    color: 0x8f6b39,
-    roughness: 0.38,
-    metalness: 0.78,
+  const silverMat = new THREE.MeshStandardMaterial({
+    color: 0xdbe3ee,
+    roughness: 0.16,
+    metalness: 0.92,
   });
   const wickMat = new THREE.MeshStandardMaterial({
-    color: 0x221b16,
+    color: 0x1e1916,
     roughness: 0.9,
     metalness: 0.05,
   });
 
-  // Antique saucer holder profile
-  const dishPoints: THREE.Vector2[] = [
+  // Ornate sterling silver pedestal holder profile
+  const pedPoints: THREE.Vector2[] = [
     new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(dishRadius * 0.72, 0.0),
-    new THREE.Vector2(dishRadius * 0.85, 0.045),
-    new THREE.Vector2(dishRadius, 0.095),
-    new THREE.Vector2(dishRadius * 0.94, 0.11),
-    new THREE.Vector2(dishRadius * 0.68, 0.04),
-    new THREE.Vector2(0.0, 0.04),
+    new THREE.Vector2(dishRadius * 0.92, 0.0),
+    new THREE.Vector2(dishRadius * 0.88, 0.035),
+    new THREE.Vector2(dishRadius * 0.65, 0.075),
+    new THREE.Vector2(0.11, 0.12),
+    new THREE.Vector2(0.065, stemTopY * 0.48),
+    new THREE.Vector2(0.125, stemTopY * 0.62),
+    new THREE.Vector2(0.065, stemTopY * 0.78),
+    new THREE.Vector2(dishRadius * 0.88, stemTopY - 0.02),
+    new THREE.Vector2(dishRadius, stemTopY + 0.03),
+    new THREE.Vector2(dishRadius * 0.92, stemTopY + 0.045),
+    new THREE.Vector2(waxRadius * 1.05, stemTopY),
+    new THREE.Vector2(0.0, stemTopY),
   ];
-  const dishGeo = new THREE.LatheGeometry(dishPoints, 28);
-  const dishMesh = new THREE.Mesh(dishGeo, brassMat);
-  root.add(dishMesh);
+  const pedGeo = new THREE.LatheGeometry(pedPoints, 32);
+  const pedMesh = new THREE.Mesh(pedGeo, silverMat);
+  root.add(pedMesh);
 
-  // Side ring handle
-  const ringGeo = new THREE.TorusGeometry(0.085, 0.016, 10, 24);
-  const ringMesh = new THREE.Mesh(ringGeo, brassMat);
-  ringMesh.position.set(dishRadius + 0.065, 0.1, 0);
-  root.add(ringMesh);
-
-  // Sculpted melted beeswax pillar profile
-  const waxBaseY = 0.04;
+  // Grand smooth pearlescent ivory pillar candle
+  const waxBaseY = stemTopY;
   const waxPoints: THREE.Vector2[] = [
     new THREE.Vector2(0.0, waxBaseY),
-    new THREE.Vector2(waxRadius * 1.15, waxBaseY),
-    new THREE.Vector2(waxRadius * 1.08, waxBaseY + 0.06),
-    new THREE.Vector2(waxRadius * 0.98, waxBaseY + waxHeight * 0.35),
-    new THREE.Vector2(waxRadius * 1.03, waxBaseY + waxHeight * 0.65),
-    new THREE.Vector2(waxRadius * 0.95, waxBaseY + waxHeight * 0.88),
-    new THREE.Vector2(waxRadius * 1.04, waxBaseY + waxHeight),
-    new THREE.Vector2(waxRadius * 0.78, waxBaseY + waxHeight - 0.04),
-    new THREE.Vector2(0.0, waxBaseY + waxHeight - 0.03),
+    new THREE.Vector2(waxRadius * 1.04, waxBaseY),
+    new THREE.Vector2(waxRadius, waxBaseY + 0.05),
+    new THREE.Vector2(waxRadius * 0.99, waxBaseY + waxHeight * 0.45),
+    new THREE.Vector2(waxRadius * 1.01, waxBaseY + waxHeight * 0.85),
+    new THREE.Vector2(waxRadius * 0.96, waxBaseY + waxHeight),
+    new THREE.Vector2(waxRadius * 0.78, waxBaseY + waxHeight - 0.035),
+    new THREE.Vector2(0.0, waxBaseY + waxHeight - 0.025),
   ];
-  const waxGeo = new THREE.LatheGeometry(waxPoints, 28);
+  const waxGeo = new THREE.LatheGeometry(waxPoints, 32);
   const waxMesh = new THREE.Mesh(waxGeo, waxMat);
   root.add(waxMesh);
 
   // Short unlit wick
   const wickGeo = new THREE.CylinderGeometry(0.014, 0.017, 0.08, 8);
   const wickMesh = new THREE.Mesh(wickGeo, wickMat);
-  wickMesh.position.set(0, waxBaseY + waxHeight + 0.01, 0);
+  wickMesh.position.set(0, waxBaseY + waxHeight + 0.015, 0);
   root.add(wickMesh);
 
   return root;

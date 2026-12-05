@@ -69,34 +69,34 @@ export function createCandleDitherMaterial(
     normalScale: src?.normalScale ? src.normalScale.clone() : new THREE.Vector2(1.0, 1.0),
     roughnessMap: src?.roughnessMap ?? null,
     metalnessMap: src?.metalnessMap ?? null,
-    roughness: src ? Math.min(0.95, Math.max(0.2, src.roughness)) : 0.65,
-    metalness: src ? Math.min(0.95, Math.max(0.0, src.metalness)) : 0.12,
-    envMapIntensity: 0.75,
+    roughness: src ? Math.min(0.95, Math.max(0.1, src.roughness)) : 0.56,
+    metalness: src ? Math.min(0.98, Math.max(0.0, src.metalness)) : 0.15,
+    envMapIntensity: 1.65,
   });
 
-  // Model-only screen-space ordered dithering over PBR lit output (preserves normal relief)
-  const bayer = bayer4x4(screenCoordinate.xy.div(1.5));
+  // Model-only screen-space ordered dithering over PBR lit output (preserves silver sheen & normal relief)
+  const bayer = bayer4x4(screenCoordinate.xy.div(1.4));
   const baseRgb = output.rgb;
   const luma = luminance(baseRgb);
-  const levels = float(6.5);
+  const levels = float(8.0);
   const quantizedLuma = floor(luma.mul(levels).add(bayer)).div(levels);
-  const ratio = clamp(quantizedLuma.div(max(luma, 0.002)), 0.15, 2.2);
+  const ratio = clamp(quantizedLuma.div(max(luma, 0.002)), 0.18, 2.2);
   const ditheredRgb = baseRgb.mul(ratio);
-  const stylizedRgb = mix(baseRgb, ditheredRgb, 0.44);
+  const stylizedRgb = mix(baseRgb, ditheredRgb, 0.3);
 
   // Subtle warm candle-top subsurface glow when lit
-  const topFactor = smoothstep(uniforms.topY * 0.45, uniforms.topY * 0.98, positionWorld.y);
-  const waxWarmth = color(0xf59e0b).mul(topFactor).mul(uniforms.lit).mul(0.24);
+  const topFactor = smoothstep(uniforms.topY * 0.52, uniforms.topY * 0.98, positionWorld.y);
+  const waxWarmth = mix(color(0xfbbf24), color(0xfff3c4), 0.3).mul(topFactor).mul(uniforms.lit).mul(0.26);
   const subGlow = waxWarmth.mul(float(0.88).add(uniforms.audio.mul(0.32)));
 
-  // Soft Fresnel rim highlight on hover / active selection
+  // Soft silvery-gold Fresnel rim highlight on hover / active selection
   const viewDot = clamp(abs(dot(normalView, positionViewDirection)), 0.0, 1.0);
   const fresnel = pow(float(1.0).sub(viewDot), 2.6);
-  const rimIntensity = uniforms.hover.mul(0.45).add(uniforms.focused.mul(0.22));
-  const rimColor = mix(color(0xfbbf24), color(0xfff3c4), 0.35).mul(fresnel).mul(rimIntensity);
+  const rimIntensity = uniforms.hover.mul(0.48).add(uniforms.focused.mul(0.22));
+  const rimColor = mix(color(0xfbbf24), color(0xfffdf5), 0.4).mul(fresnel).mul(rimIntensity);
 
-  // Subtle lit ambient lift on dark unlit beeswax so unlit candles retain crisp moonlit silhouette
-  const baseLift = mix(vec3(0.95, 0.98, 1.08), vec3(1.08, 1.02, 0.94), uniforms.lit);
+  // Crisp nocturnal silver moonlight lift when unlit -> warm candlelight lift when lit
+  const baseLift = mix(vec3(0.98, 1.01, 1.08), vec3(1.08, 1.02, 0.95), uniforms.lit);
 
   mat.outputNode = vec4(stylizedRgb.mul(baseLift).add(subGlow).add(rimColor), output.a);
 

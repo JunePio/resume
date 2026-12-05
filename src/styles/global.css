@@ -4150,6 +4150,31 @@ a.rm-contact-chip:hover {
   pointer-events: none;
 }
 
+.forest-stage.is-3d-active {
+  min-height: 660px;
+}
+
+.forest-stage.is-3d-active .forest-parallax {
+  z-index: 2;
+  inset: auto 0 42px 0;
+  height: 390px;
+}
+
+.forest-stage.is-3d-active .forest-layer-far {
+  opacity: 0.38;
+  filter: blur(2.2px) brightness(1.35);
+}
+
+.forest-stage.is-3d-active .forest-layer-mid {
+  opacity: 0.46;
+  filter: blur(1.1px) brightness(1.28);
+}
+
+.forest-stage.is-3d-active .forest-layer-near {
+  opacity: 0.56;
+  filter: blur(0.45px) brightness(1.18);
+}
+
 .forest-stage.is-3d-active .forest-3d-host {
   opacity: 1;
   pointer-events: auto;
@@ -4170,7 +4195,7 @@ a.rm-contact-chip:hover {
 
 .forest-stage.is-3d-active .candelabra-wrap {
   pointer-events: none;
-  margin-top: clamp(165px, 23vw, 255px);
+  margin-top: clamp(210px, 27vw, 300px);
 }
 
 .forest-stage.is-3d-active .candle-item {

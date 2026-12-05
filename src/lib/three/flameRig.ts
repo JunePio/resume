@@ -35,10 +35,10 @@ function createTeardropGeometry(): THREE.LatheGeometry {
   const segs = 16;
   for (let i = 0; i <= segs; i++) {
     const t = i / segs; // 0 (bottom) -> 1 (tip)
-    const y = t * 0.42;
-    const bulge = Math.sin(Math.pow(t, 0.58) * Math.PI);
-    const taper = Math.pow(1 - t, 0.52);
-    const r = Math.max(0.0008, 0.088 * bulge * (0.45 + 0.55 * taper));
+    const y = t * 0.44;
+    const bulge = Math.sin(Math.pow(t, 0.56) * Math.PI);
+    const taper = Math.pow(1 - t, 0.56);
+    const r = Math.max(0.0008, 0.084 * bulge * (0.45 + 0.55 * taper));
     pts.push(new THREE.Vector2(r, y));
   }
   return new THREE.LatheGeometry(pts, 18);
@@ -273,6 +273,75 @@ export function createEmberSystem(count = 36): EmberParticleSystem {
         mesh.setMatrixAt(i, dummy.matrix);
       }
 
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+    dispose() {
+      geo.dispose();
+      mat.dispose();
+    },
+  };
+}
+
+export interface FireflySystem {
+  mesh: THREE.InstancedMesh;
+  update(dt: number, elapsed: number, camera: THREE.Camera): void;
+  dispose(): void;
+}
+
+/**
+ * 촛대 뒤쪽 깊은 밤숲 공간(z: -3.2 ~ -0.95)을 희미하게 유영하는 3D 반딧불이 파티클 시스템
+ */
+export function createFireflySystem(count = 28): FireflySystem {
+  const geo = new THREE.PlaneGeometry(0.085, 0.085);
+  const mat = new THREE.MeshBasicNodeMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+  });
+
+  const distFromCenter = uv().sub(0.5).length().mul(2.0);
+  const glowFalloff = pow(float(1.0).sub(distFromCenter.clamp(0.0, 1.0)), 2.6);
+  mat.colorNode = color(0xfde68a).mul(1.05);
+  mat.opacityNode = glowFalloff.mul(0.42);
+
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.frustumCulled = false;
+
+  const fireflies = Array.from({ length: count }, (_, i) => ({
+    baseX: -5.4 + ((i + 0.5) / count) * 10.8 + (Math.random() - 0.5) * 0.7,
+    baseY: 0.45 + Math.random() * 2.85,
+    baseZ: -3.25 + Math.random() * 2.25,
+    ampX: 0.18 + Math.random() * 0.38,
+    ampY: 0.14 + Math.random() * 0.28,
+    ampZ: 0.1 + Math.random() * 0.22,
+    freqX: 0.22 + Math.random() * 0.35,
+    freqY: 0.28 + Math.random() * 0.4,
+    pulseSpeed: 0.8 + Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2,
+    baseScale: 0.55 + Math.random() * 0.95,
+  }));
+
+  const dummy = new THREE.Object3D();
+
+  return {
+    mesh,
+    update(_dt, elapsed, camera) {
+      for (let i = 0; i < count; i++) {
+        const f = fireflies[i];
+        const x = f.baseX + Math.sin(elapsed * f.freqX + f.phase) * f.ampX;
+        const y = f.baseY + Math.cos(elapsed * f.freqY + f.phase * 1.3) * f.ampY;
+        const z = f.baseZ + Math.sin(elapsed * 0.31 + f.phase * 0.7) * f.ampZ;
+
+        const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(elapsed * f.pulseSpeed + f.phase));
+        const s = f.baseScale * pulse;
+
+        dummy.position.set(x, y, z);
+        dummy.quaternion.copy(camera.quaternion);
+        dummy.scale.set(s, s, s);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
       mesh.instanceMatrix.needsUpdate = true;
     },
     dispose() {
