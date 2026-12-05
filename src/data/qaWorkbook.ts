@@ -1,12 +1,7 @@
-/**
- * js/qa-sheets-data.js
- * ------------------------------------------------------------
- * '구마야 산책가자' QA 산출물 통합 데이터 (3개 시트 · 219 TC · 27 결함 · 결과 보고서)
- * - file:// 로컬 환경 및 정적 호스팅 웹페이지 내 즉시 열람을 위해 추출한 데이터입니다.
- */
+import type { QaWorkbookData } from "./types";
 
-window.QA_WORKBOOK_DATA = {
-  "fileName": "구마야 산책가자. QA문서 - 우린할수있조.xlsx",
+export const QA_WORKBOOK_DATA: QaWorkbookData = {
+  "fileName": "downloads/guma-qa-workbook.xlsx",
   "meta": {
     "project": "구마야 산책가자",
     "version": "1.0",
@@ -2970,5 +2965,6 @@ window.QA_WORKBOOK_DATA = {
       "치명적(Major) 결함 수는 낮으나, 사소한 이슈(Trivial)가 다수 존재 → UX 및 운영 효율성 개선 여지",
       "우선순위는 Major/Minor 집중 해결 후 Trivial 패치 진행이 적절"
     ]
-  }
+  },
+  "downloadName": "구마야 산책가자. QA문서 - 우린할수있조.xlsx"
 };

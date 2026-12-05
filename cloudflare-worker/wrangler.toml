@@ -1,0 +1,13 @@
+name = "resume-visitor-logger"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# 보안을 위해 배포 후 GitHub Pages 도메인(예: "https://junepio.github.io")으로 제한하는 것을 권장합니다.
+# 쉼표(,)로 여러 도메인 허용 가능 (예: "https://junepio.github.io,http://127.0.0.1:8080")
+ALLOWED_ORIGIN = "https://junepio.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "resume-logs-db"
+database_id = "86551be7-3f48-4298-9bdc-4e1b0e1ad918"

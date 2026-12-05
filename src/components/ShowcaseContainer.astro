@@ -1,0 +1,34 @@
+<!-- 하단 포트폴리오 쇼케이스 패널 영역 -->
+<main id="showcase-container" class="showcase-container" aria-label="선택된 포트폴리오 쇼케이스">
+  <section id="showcase-empty-state" class="showcase-empty-state">
+    <div class="empty-card">
+      <p class="empty-eyebrow">FIVE CANDLES ARCHIVE</p>
+      <h2 class="empty-title">아직 불이 켜진 초가 없습니다</h2>
+      <p class="empty-desc">
+        위의 다섯 개의 초 중 하나를 클릭해 어두운 서재를 밝히거나, 모든 촛불을 한 번에 켜서 전체 포트폴리오를 스크롤로 탐색해 보세요.
+      </p>
+      <div class="empty-actions">
+        <button type="button" class="btn-brass-solid" id="empty-ignite-first-btn">
+          제1초 [기록과 증명] 켜기
+        </button>
+        <button type="button" class="btn-brass-outline" id="empty-light-all-btn">
+          모든 촛불 켜기 ✦
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="showcase-workspace" class="showcase-workspace" hidden>
+    <div class="showcase-mode-bar" id="showcase-mode-bar">
+      <div class="mode-pills" id="mode-candle-pills" role="navigation" aria-label="촛불 섹션 빠른 이동"></div>
+      <div class="mode-actions">
+        <span class="mode-badge" id="view-mode-badge">단일 촛불 집중 보기</span>
+        <button type="button" class="btn-mode-toggle" id="toggle-view-mode-btn">
+          5개 전체 통합 보기
+        </button>
+      </div>
+    </div>
+
+    <div id="showcase-panels" class="showcase-panels"></div>
+  </div>
+</main>

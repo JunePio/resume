@@ -1,0 +1,62 @@
+---
+import { PORTFOLIO_DATA } from '../data/portfolio';
+
+const { profile } = PORTFOLIO_DATA;
+---
+
+<!-- 밤숲 스테이지 & 대칭형 5개의 초 -->
+<section class="forest-stage is-2d-fallback" id="forest-stage" data-lit-count="0" aria-label="밤숲 서재 무대와 다섯 개의 촛불">
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <div class="moon-haze" aria-hidden="true"></div>
+  <div class="ambient-stage-glow" aria-hidden="true"></div>
+
+  <!-- 다중 레이어 인라인 SVG 침엽수림 패럴랙스 -->
+  <div class="forest-parallax" aria-hidden="true">
+    <svg class="forest-layer forest-layer-far" viewBox="0 0 1440 340" preserveAspectRatio="none">
+      <path fill="#09111B" d="M0 340 L0 218 L28 164 L54 224 L82 142 L114 218 L142 174 L170 232 L202 128 L236 220 L264 156 L296 226 L326 144 L356 218 L384 182 L416 236 L448 158 L480 226 L510 170 L542 230 L574 146 L608 220 L640 186 L674 236 L708 160 L740 228 L774 176 L806 232 L840 140 L874 222 L906 168 L938 228 L972 150 L1006 220 L1038 178 L1070 234 L1102 138 L1136 222 L1168 164 L1200 228 L1234 152 L1266 222 L1298 174 L1330 230 L1362 148 L1396 220 L1422 180 L1440 212 L1440 340 Z"/>
+    </svg>
+
+    <svg class="forest-layer forest-layer-mid" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#070D16" d="M0 320 L0 198 L24 128 L46 190 L64 154 L88 214 L118 108 L146 196 L168 148 L194 218 L224 118 L254 206 L282 158 L312 222 L344 134 L374 210 L402 168 L434 228 L466 152 L498 222 L530 176 L562 234 L594 148 L628 224 L662 186 L696 238 L730 164 L764 226 L798 172 L832 232 L866 142 L900 220 L932 162 L966 228 L1000 132 L1032 214 L1064 166 L1096 226 L1128 122 L1162 210 L1194 154 L1228 218 L1260 112 L1294 204 L1326 146 L1360 214 L1392 126 L1424 202 L1440 176 L1440 320 Z"/>
+    </svg>
+
+    <svg class="forest-layer forest-layer-near" viewBox="0 0 1440 300" preserveAspectRatio="none">
+      <path fill="#05080F" d="M0 300 L0 146 L22 86 L42 156 L58 118 L82 192 L106 72 L134 186 L158 134 L188 218 L218 104 L248 206 L278 164 L310 234 L344 148 L378 226 L414 188 L452 246 L490 212 L528 256 L568 232 L608 264 L654 252 L720 268 L786 254 L836 264 L876 232 L916 256 L954 212 L992 246 L1028 184 L1064 224 L1098 144 L1134 218 L1168 158 L1200 214 L1232 102 L1264 198 L1294 134 L1324 196 L1352 76 L1382 184 L1408 118 L1432 178 L1440 154 L1440 300 Z"/>
+    </svg>
+
+    <div class="forest-mist"></div>
+  </div>
+
+  <!-- WebGPU / TSL 3D 히어로 스테이지 호스트 (지원 환경에서 활성화) -->
+  <div id="forest-3d-host" class="forest-3d-host" aria-hidden="true">
+    <canvas id="forest-3d-canvas"></canvas>
+  </div>
+
+  <!-- 반딧불이 & 촛불 불티 2D 폴백 Canvas -->
+  <canvas id="forest-canvas" aria-hidden="true"></canvas>
+
+  <!-- 중앙 타이틀 및 점화 상태 안내 -->
+  <div class="stage-intro">
+    <p id="stage-eyebrow" class="stage-eyebrow">{profile.eyebrow}</p>
+    <h1 id="stage-headline" class="stage-headline">{profile.headline}</h1>
+    <p id="stage-subheadline" class="stage-subheadline">{profile.subHeadline}</p>
+    <div class="lit-status-pill" aria-live="polite">
+      <span class="lit-dot" aria-hidden="true"></span>
+      <span>켜진 촛불 <strong id="lit-count-number" class="mono-num">0</strong> <span class="mono-num">/ 5</span></span>
+      <span class="lit-sound-hint" id="lit-sound-hint">· 사운드 Off</span>
+    </div>
+  </div>
+
+  <!-- 원목 선반 위 대칭형 5구 촛대 -->
+  <div class="candelabra-wrap">
+    <div class="candelabra-shelf" id="candelabra-shelf" role="tablist" aria-label="다섯 개의 포트폴리오 촛불">
+      <!-- TS 컨트롤러에서 candlesMeta를 기반으로 5개 촛불 버튼 생성 -->
+    </div>
+
+    <div class="walnut-desk" aria-hidden="true">
+      <div class="walnut-glow-pool"></div>
+      <div class="walnut-edge"></div>
+      <div class="walnut-apron"></div>
+    </div>
+  </div>
+</section>

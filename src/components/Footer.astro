@@ -1,0 +1,19 @@
+---
+import { PORTFOLIO_DATA } from '../data/portfolio';
+
+const { profile } = PORTFOLIO_DATA;
+---
+
+<footer class="forest-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      <span id="footer-name">{profile.name}</span> · <span id="footer-tagline">{profile.tagline}</span>
+    </p>
+    <div class="footer-links">
+      <button type="button" id="footer-resume-btn" class="footer-link-btn" aria-haspopup="dialog" aria-controls="resume-modal">이력서 보기</button>
+      <button type="button" id="footer-cover-btn" class="footer-link-btn" aria-haspopup="dialog" aria-controls="cover-letter-modal">자기소개서 읽기</button>
+      <a id="footer-linkedin-link" href={profile.linkedinUrl} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#forest-stage">촛대로 돌아가기 ↑</a>
+    </div>
+  </div>
+</footer>

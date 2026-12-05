@@ -4129,3 +4129,83 @@ a.rm-contact-chip:hover {
     animation: none;
   }
 }
+
+/* ============================================================
+   WebGPU / TSL 3D 히어로 스테이지 & 2D 폴백 전환 레이어
+   ============================================================ */
+
+.forest-3d-host {
+  position: absolute;
+  inset: calc(var(--nav-height) + 18px) 0 42px 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+#forest-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.forest-stage.is-3d-active .forest-3d-host {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.forest-stage.is-3d-active #forest-3d-canvas {
+  pointer-events: auto;
+}
+
+.forest-stage.is-3d-active #forest-canvas {
+  display: none;
+}
+
+.forest-stage.is-3d-active .stage-intro {
+  pointer-events: none;
+  padding-top: 8px;
+}
+
+.forest-stage.is-3d-active .candelabra-wrap {
+  pointer-events: none;
+  margin-top: clamp(165px, 23vw, 255px);
+}
+
+.forest-stage.is-3d-active .candle-item {
+  pointer-events: auto;
+  padding-top: 0;
+}
+
+.forest-stage.is-3d-active .candle-flame-rig,
+.forest-stage.is-3d-active .candle-wick-wrap,
+.forest-stage.is-3d-active .candle-wax,
+.forest-stage.is-3d-active .brass-holder {
+  display: none;
+}
+
+.forest-stage.is-3d-active .candle-item.is-3d-hovered .brass-plaque {
+  border-color: rgba(251, 191, 36, 0.72);
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.28), 0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+.forest-stage.is-3d-active .candle-item.is-3d-hovered .candle-tooltip {
+  opacity: 1;
+  transform: translate(-50%, -4px);
+}
+
+.forest-stage.is-3d-active .walnut-desk {
+  margin-top: -66px;
+}
+
+@media (max-width: 768px) {
+  .forest-3d-host {
+    inset: 120px 0 42px 0;
+  }
+
+  .forest-stage.is-3d-active .candelabra-wrap {
+    margin-top: clamp(118px, 32vw, 178px);
+  }
+}

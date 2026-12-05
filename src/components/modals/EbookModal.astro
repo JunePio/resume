@@ -1,0 +1,86 @@
+<!-- 촛불 E-Book 전용 리더기 모달 -->
+<div
+  id="ebook-modal"
+  class="modal-overlay ebook-overlay"
+  data-reader-theme="parchment"
+  data-reader-font="serif"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ebook-title"
+  hidden
+>
+  <div class="ebook-shell">
+    <!-- 상단 실시간 0~100% 독서 진행률 바 -->
+    <div class="ebook-progress-track" aria-hidden="true">
+      <div id="ebook-progress-bar" class="ebook-progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <header class="ebook-toolbar">
+      <div class="ebook-book-meta">
+        <span id="ebook-category-badge" class="ebook-category-pill">단편시나리오</span>
+        <div class="ebook-title-stack">
+          <h2 id="ebook-title" class="ebook-title">작품 제목</h2>
+          <p id="ebook-stats" class="ebook-stats mono-num">약 10분 소요</p>
+        </div>
+      </div>
+
+      <div class="ebook-controls">
+        <span id="ebook-progress-text" class="ebook-progress-label mono-num">0%</span>
+
+        <div class="ebook-control-group" role="group" aria-label="글자 크기 조절">
+          <button type="button" id="ebook-font-dec" class="reader-ctrl-btn" aria-label="글자 작게">A-</button>
+          <span id="ebook-font-size-label" class="reader-size-label mono-num">17px</span>
+          <button type="button" id="ebook-font-inc" class="reader-ctrl-btn" aria-label="글자 크게">A+</button>
+        </div>
+
+        <div class="ebook-control-group" role="group" aria-label="서체 전환">
+          <button type="button" id="ebook-font-serif" class="reader-ctrl-btn is-active" data-font="serif">명조</button>
+          <button type="button" id="ebook-font-sans" class="reader-ctrl-btn" data-font="sans">고딕</button>
+        </div>
+
+        <div class="ebook-control-group" role="group" aria-label="배경 테마 전환">
+          <button
+            type="button"
+            class="reader-theme-btn is-active"
+            data-theme="parchment"
+            title="따뜻한 양피지"
+            aria-label="따뜻한 양피지 테마"
+          >양피지</button>
+          <button
+            type="button"
+            class="reader-theme-btn"
+            data-theme="white"
+            title="화이트"
+            aria-label="화이트 테마"
+          >화이트</button>
+          <button
+            type="button"
+            class="reader-theme-btn"
+            data-theme="dark"
+            title="촛불 다크"
+            aria-label="촛불 다크 테마"
+          >다크</button>
+        </div>
+
+        <button type="button" id="ebook-close-btn" class="reader-close-btn" aria-label="서재로 돌아가기">
+          서재로 ✕
+        </button>
+      </div>
+    </header>
+
+    <div id="ebook-scroll-body" class="ebook-scroll-body" tabindex="0">
+      <article class="ebook-manuscript" id="ebook-manuscript">
+        <header class="manuscript-header">
+          <p id="manuscript-genre" class="manuscript-genre"></p>
+          <h1 id="manuscript-title" class="manuscript-title"></h1>
+          <p id="manuscript-logline" class="manuscript-logline"></p>
+          <div class="manuscript-divider" aria-hidden="true"><span>✦</span></div>
+        </header>
+        <div id="ebook-content" class="manuscript-body"></div>
+        <footer class="manuscript-end">
+          <span class="manuscript-end-mark">― 끝 ―</span>
+        </footer>
+      </article>
+    </div>
+  </div>
+</div>

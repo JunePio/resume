@@ -1,0 +1,44 @@
+<!-- 시네마 영상 라이트박스 모달 -->
+<div
+  id="video-lightbox"
+  class="modal-overlay lightbox-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  hidden
+>
+  <div class="modal-backdrop" data-close-lightbox="true"></div>
+  <div class="lightbox-dialog">
+    <header class="lightbox-header">
+      <div class="lightbox-title-group">
+        <span id="lightbox-badge" class="mono-badge">CINEMA PREVIEW</span>
+        <h2 id="lightbox-title" class="lightbox-title">영상 제목</h2>
+      </div>
+      <div class="lightbox-header-actions">
+        <a
+          id="lightbox-external-link"
+          class="btn-ghost-sm"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >YouTube에서 열기 ↗</a>
+        <button type="button" id="lightbox-close-btn" class="btn-close-modal" aria-label="영상 모달 닫기">
+          닫기 ✕
+        </button>
+      </div>
+    </header>
+    <div class="lightbox-stage">
+      <iframe
+        id="lightbox-iframe"
+        src=""
+        title="포트폴리오 영상 플레이어"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <p class="lightbox-duck-note">
+      영상 시청 중에는 밤숲 배경 사운드가 자동으로 일시 음소거되며, 창을 닫으면 복원됩니다.
+    </p>
+  </div>
+</div>

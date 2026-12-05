@@ -1,0 +1,79 @@
+---
+import { withBase, withSiteUrl } from '../lib/utils/basePath';
+import { PORTFOLIO_DATA } from '../data/portfolio';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  robots?: string;
+  includeVerification?: boolean;
+  canonicalUrl?: string;
+  bodyAttrs?: Record<string, string>;
+}
+
+const {
+  title = PORTFOLIO_DATA.siteConfig.siteTitle,
+  description = PORTFOLIO_DATA.siteConfig.siteDescription,
+  robots = 'index, follow',
+  includeVerification = true,
+  canonicalUrl = withSiteUrl(''),
+  bodyAttrs = {},
+} = Astro.props;
+
+const ogImageUrl = withSiteUrl('assets/og-image.png');
+const faviconUrl = withBase('favicon.svg');
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+
+  {includeVerification && (
+    <>
+      <!-- TODO: Google Search Console 및 네이버 서치어드바이저 소유권 확인 후 실제 인증 코드를 입력하세요 -->
+      <meta name="google-site-verification" content="TODO_GOOGLE_VERIFICATION_CODE">
+      <meta name="naver-site-verification" content="TODO_NAVER_VERIFICATION_CODE">
+    </>
+  )}
+
+  <meta name="robots" content={robots}>
+  {canonicalUrl && <link rel="canonical" href={canonicalUrl}>}
+
+  {includeVerification && (
+    <>
+      <!-- Open Graph / Twitter Card -->
+      <meta property="og:type" content="website">
+      <meta property="og:locale" content="ko_KR">
+      <meta property="og:site_name" content="이준영 포트폴리오 | 고요한 밤숲의 서재">
+      <meta property="og:title" content="이준영 | 어두운 밤숲과 5개의 촛불 — iOS · QA · Creator">
+      <meta property="og:description" content="다섯 개의 촛불을 밝혀 상용 iOS 앱(PosePik, Lumio), QA 테스트 자동화 리포트, 영상 아카이브, 창작 시나리오 서재를 살펴보세요.">
+      <meta property="og:url" content={canonicalUrl}>
+      <meta property="og:image" content={ogImageUrl}>
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="이준영 | 어두운 밤숲과 5개의 촛불 — iOS · QA · Creator">
+      <meta name="twitter:description" content="상용 iOS 앱 개발(PosePik, Lumio) · SW QA 검증 · 영상편집 · 창작 스토리텔링 포트폴리오">
+      <meta name="twitter:image" content={ogImageUrl}>
+    </>
+  )}
+
+  <link rel="icon" type="image/svg+xml" href={faviconUrl}>
+
+  <!-- Webfonts CDN: Pretendard, MaruBuri, Noto Serif KR, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+
+  <slot name="head" />
+</head>
+<body {...bodyAttrs}>
+  <slot />
+</body>
+</html>

@@ -1,0 +1,71 @@
+---
+import { QA_WORKBOOK_DATA } from '../../data/qaWorkbook';
+import { withBase } from '../../lib/utils/basePath';
+
+const xlsxHref = withBase(QA_WORKBOOK_DATA.fileName);
+---
+
+<!-- QA 산출물 통합 웹 뷰어 모달 (3개 시트 · 219 TC) -->
+<div
+  id="qa-workbook-modal"
+  class="modal-overlay qa-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="qa-modal-title"
+  hidden
+>
+  <div class="modal-backdrop" data-close-qa-modal="true"></div>
+  <div class="qa-modal-dialog">
+    <header class="qa-modal-header">
+      <div class="qa-modal-title-group">
+        <span class="mono-badge">QA DELIVERABLE · 3 SHEETS · 219 TC</span>
+        <h2 id="qa-modal-title" class="qa-modal-title">구마야 산책가자 — QA 산출물 통합 뷰어</h2>
+        <p id="qa-modal-subtitle" class="qa-modal-subtitle">작성자: 이준영 · 총 219개 테스트케이스 · 27개 결함 · 결과 보고서</p>
+      </div>
+      <div class="qa-modal-header-actions">
+        <a
+          id="qa-modal-download-link"
+          class="btn-brass-solid"
+          href={xlsxHref}
+          download={QA_WORKBOOK_DATA.downloadName}
+        >원본 Excel (.xlsx) 다운로드 ⬇</a>
+        <button type="button" id="qa-modal-close-btn" class="btn-close-modal" aria-label="QA 문서 뷰어 닫기">
+          닫기 ✕
+        </button>
+      </div>
+    </header>
+
+    <div class="qa-tabs-bar" id="qa-tabs-bar" role="tablist" aria-label="QA 문서 시트 목록">
+      <button type="button" class="qa-sheet-tab is-active" role="tab" aria-selected="true" data-qa-sheet="test-cases">
+        테스터케이스 <span class="mono-num">(219)</span>
+      </button>
+      <button type="button" class="qa-sheet-tab" role="tab" aria-selected="false" data-qa-sheet="defects">
+        결함리스트 <span class="mono-num">(27)</span>
+      </button>
+      <button type="button" class="qa-sheet-tab" role="tab" aria-selected="false" data-qa-sheet="report">
+        테스트 결과 보고서
+      </button>
+    </div>
+
+    <div class="qa-filter-bar" id="qa-filter-bar">
+      <input
+        type="search"
+        id="qa-search-input"
+        class="qa-search-input"
+        placeholder="TC-ID, 기능명, 제목, 내용 검색..."
+        aria-label="QA 항목 검색"
+      >
+      <select id="qa-category-filter" class="qa-select" aria-label="대분류 필터">
+        <option value="ALL">전체 대분류</option>
+      </select>
+      <div class="qa-status-pills" id="qa-status-pills" role="group" aria-label="결과 상태 필터">
+        <button type="button" class="qa-filter-pill is-active" data-qa-status="ALL">전체</button>
+        <button type="button" class="qa-filter-pill" data-qa-status="PASS">PASS</button>
+        <button type="button" class="qa-filter-pill" data-qa-status="FAIL">FAIL</button>
+      </div>
+      <span id="qa-visible-count" class="qa-visible-count mono-num">219건 표시</span>
+    </div>
+
+    <div id="qa-modal-body" class="qa-modal-body" tabindex="0"></div>
+  </div>
+</div>

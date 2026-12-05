@@ -1,0 +1,88 @@
+---
+import { PORTFOLIO_DATA } from '../data/portfolio';
+
+const { profile, siteConfig } = PORTFOLIO_DATA;
+const defaultPct = Math.round((siteConfig.defaultVolume ?? 0.45) * 100);
+---
+
+<!-- 상단 고정 랜턴 내비게이션 바 (Recruiter Fast-Track) -->
+<header class="lantern-bar" role="banner">
+  <div class="lantern-inner">
+    <a href="#forest-stage" class="lantern-brand" id="brand-top-link">
+      <span class="lantern-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M12 2.5C14.8 6.4 16.4 9.7 15.6 12.6C15.1 14.5 13.7 15.8 12 15.8C10.3 15.8 8.9 14.5 8.4 12.6C7.6 9.7 9.2 6.4 12 2.5Z" fill="#FBBF24"/>
+          <ellipse cx="12" cy="12" rx="1.6" ry="2.8" fill="#FFFDF5"/>
+          <rect x="9" y="16" width="6" height="5" rx="1" fill="#C59B5F"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong id="nav-profile-name">{profile.name}</strong>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span id="nav-profile-tagline" class="brand-role">{profile.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="lantern-controls" aria-label="사운드 및 빠른 이력서 메뉴">
+      <div class="sound-control-wrap">
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="lantern-btn lantern-sound-btn"
+          aria-pressed="false"
+          aria-label="밤숲 바람 및 촛불 소리 켜기 또는 끄기"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span id="sound-toggle-label">밤숲 소리 Off</span>
+        </button>
+
+        <label class="volume-control" title="밤숲 사운드 볼륨">
+          <span class="sr-only">사운드 볼륨</span>
+          <input
+            id="sound-volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            value={String(defaultPct)}
+            aria-label="밤숲 사운드 볼륨"
+          >
+          <span id="sound-volume-value" class="mono-num">{defaultPct}%</span>
+        </label>
+
+        <div id="sound-guide-tooltip" class="sound-guide-tooltip" role="status">
+          클릭하면 잔잔한 밤숲 바람과 5단계 촛불 소리가 켜집니다
+        </div>
+      </div>
+
+      <button type="button" id="light-all-btn" class="lantern-btn lantern-btn-accent">
+        모든 촛불 켜기 <span aria-hidden="true">✦</span>
+      </button>
+
+      <button
+        type="button"
+        id="nav-resume-btn"
+        class="lantern-btn lantern-btn-pdf"
+        aria-haspopup="dialog"
+        aria-controls="resume-modal"
+      >이력서 <span aria-hidden="true">✦</span></button>
+
+      <button
+        type="button"
+        id="nav-cover-btn"
+        class="lantern-btn lantern-btn-pdf"
+        aria-haspopup="dialog"
+        aria-controls="cover-letter-modal"
+      >자기소개서 <span aria-hidden="true">✦</span></button>
+
+      <a
+        id="nav-linkedin-link"
+        class="lantern-btn lantern-btn-linkedin"
+        href={profile.linkedinUrl}
+        target="_blank"
+        rel="noopener"
+      >LinkedIn <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>

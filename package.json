@@ -1,0 +1,23 @@
+{
+  "name": "junepio-resume",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "고요한 밤숲의 서재 — 이준영 인터랙티브 포트폴리오 (Astro + Three.js WebGPU/TSL + Hi3D)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.0"
+  }
+}
