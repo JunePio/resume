@@ -13,6 +13,8 @@ dist/
 1인포즈픽 설명이미지2.png
 유머터지는날(운수좋은날 각색)-이준영.pdf
 태양을 향해 날다_이준영.hwp
+ICT 표준 전문가 양성교육 - 인공지능 국제표준화 기본과정 수료증(이준영).pdf
+피지컬ai수료증.pdf
 
 # Cloudflare Workers 로컬 개발 캐시 및 시크릿
 .wrangler/
@@ -20,3 +22,6 @@ dist/
 cloudflare-worker/.wrangler/
 cloudflare-worker/.dev.vars
 cloudflare-worker/node_modules/
+
+# 로컬 전용 실행 배치파일
+포트폴리오실행.bat

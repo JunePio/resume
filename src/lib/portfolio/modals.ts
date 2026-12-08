@@ -128,9 +128,11 @@ export function initModals(opts: ModalsBridgeOptions): ModalsApi {
             ? 'AI APP RESULT DEMO'
             : sourceSection === 'qa_automation_demo'
               ? 'QA TEST AUTOMATION'
-              : sourceSection === 'youtube_archive'
-                ? 'YOUTUBE ARCHIVE'
-                : 'FEATURED SHOWREEL';
+              : sourceSection === 'physical_ai_demo'
+                ? 'PHYSICAL AI · ROS2 DEMO'
+                : sourceSection === 'youtube_archive'
+                  ? 'YOUTUBE ARCHIVE'
+                  : 'FEATURED SHOWREEL';
     }
     if (dom.lightboxExternalLink) {
       dom.lightboxExternalLink.href = `https://www.youtube.com/watch?v=${ytId}`;

@@ -2019,6 +2019,53 @@ body[data-lit-count="5"] .lantern-bar {
   margin-bottom: 0;
 }
 
+.physical-ai-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.physical-ai-demo-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: rgba(10, 13, 20, 0.78);
+  border: 1px solid rgba(197, 155, 95, 0.22);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.physical-ai-demo-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  transform: translateY(-2px);
+}
+
+.physical-ai-demo-card .video-thumb-btn {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(197, 155, 95, 0.18);
+}
+
+.physical-ai-demo-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.physical-ai-demo-body h4 {
+  margin: 8px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.42;
+  color: var(--text-main);
+}
+
+.physical-ai-demo-body .qa-demo-actions {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
 /* ============================================================
    제4초: 장면과 호흡 (유튜브 배너 & 영상편집 과제 그리드)
    ============================================================ */
@@ -3913,6 +3960,7 @@ a.rm-contact-chip:hover {
   .qa-metrics-grid,
   .career-bento-grid,
   .qa-demo-card,
+  .physical-ai-demo-grid,
   .guma-role-grid,
   .qa-report-overview,
   .qa-report-kpis,
@@ -4127,6 +4175,10 @@ a.rm-contact-chip:hover {
   .candle-item.is-lit .flame-halo,
   .lantern-sound-btn.is-on .sound-bars span {
     animation: none;
+  }
+
+  .physical-ai-demo-card:hover {
+    transform: none;
   }
 }
 

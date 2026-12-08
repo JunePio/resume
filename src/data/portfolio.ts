@@ -49,7 +49,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         "label": "QA & AI 역량",
         "value": "219 TC · 자동화",
-        "detail": "구마야 산책가자 QA 주도(219 TC), FastAPI+Appium 자동화, NVIDIA AI Academy"
+        "detail": "구마야 산책가자 QA 주도(219 TC), FastAPI+Appium 자동화, NVIDIA AI · 피지컬AI(ROS2) · AI 국제표준 교육"
       },
       {
         "label": "영상 · 창작",
@@ -81,10 +81,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
       "id": 3,
       "numeral": "제3초",
       "title": "시선과 검증",
-      "subtitle": "Video & SW QA",
-      "tooltip": "대표 포트폴리오 영상 · SW QA & 테스트 자동화",
-      "panelEyebrow": "CANDLE III · VISION & QUALITY ASSURANCE",
-      "panelTitle": "시선과 검증 — 대표 영상 & QA 엔지니어링"
+      "subtitle": "Video · QA · AI",
+      "tooltip": "대표 포트폴리오 영상 · SW QA & 자동화 · ROS2 드론 시뮬레이션",
+      "panelEyebrow": "CANDLE III · VISION, QA & PHYSICAL AI",
+      "panelTitle": "시선과 검증 — 대표 영상 · QA · Physical AI 시뮬레이션"
     },
     {
       "id": 4,
@@ -132,10 +132,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "period": "2012.10 ~ 2018.07",
         "role": "소프트웨어 · 프론트엔드 · 자동화 시스템 개발자 (경력 4년+)",
         "org": "클라우드 포털 · 빅데이터 플랫폼 · 자동화 시스템 개발사",
-        "desc": "React·Node.js 클라우드 포털 대시보드 개발, PHP/JS CMS 리뉴얼, 빅데이터 플랫폼 \"라온 2.0\" 업그레이드, C# 물류/공장 자동화 시스템 및 DB 설계·시운전."
+        "desc": "React·Node.js 클라우드 포털 대시보드 개발, PHP/JS CMS 리뉴얼, 빅데이터 플랫폼 업그레이드, C# 물류/공장 자동화 시스템 및 DB 설계·시운전."
       }
     ],
     "education": [
+      "정보통신산업진흥원(NIPA) · 수도권 ICT이노베이션스퀘어 — AI융합 (피지컬AI) 로봇 시뮬레이션 실무 과정 수료 (ROS2 · 로봇 시뮬레이션, 80시간, 2026.11 ~ 2026.12)",
+      "한국정보통신기술협회(TTA) — ICT 표준 전문가 양성교육 - 인공지능 국제표준화 기본과정 수료 (5시간, 2026.10 ~ 2026.11)",
       "한국표준협회 — [엔비디아] NVIDIA AI Academy 수료 (AI · 머신러닝 · 딥러닝, 2025.07 ~ 2025.12)",
       "콘센트릭스서비스코리아 — Avalon_iOS 기술 지원 과정 수료 (2024.08 ~ 2024.09)",
       "이젠아카데미 DX교육센터 — V커머스·브랜드 영상콘텐츠 편집제작 수료 (Premiere, After Effects, PS, AI, 2024.02 ~ 2024.07)",
@@ -188,7 +190,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
         {
           "label": "자격 · 전문교육",
-          "value": "자격증 7종 · 10과정"
+          "value": "자격증 7종 · 11과정"
         }
       ]
     },
@@ -208,7 +210,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         "id": "training",
         "num": "03",
-        "tabLabel": "직업훈련 (10)",
+        "tabLabel": "직업훈련 (11)",
         "title": "직업훈련 및 전문교육 이수이력"
       },
       {
@@ -272,7 +274,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "period": "2014.07 ~ 2015.07",
         "org": "빅데이터 플랫폼 벤처기업",
         "position": "플랫폼개발팀 · 선임연구원",
-        "duties": "빅데이터 플랫폼 프로젝트(‘라온 2.0’) 업그레이드 개발, 프론트엔드 및 공식 회사 홈페이지 개발·운영, 공모전·사업 기획서 작성 보조",
+        "duties": "빅데이터 플랫폼 프로젝트 업그레이드 개발, 프론트엔드 및 공식 회사 홈페이지 개발·운영, 공모전·사업 기획서 작성 보조",
         "stack": "Front-End · Big Data Platform · Web"
       },
       {
@@ -318,6 +320,18 @@ export const PORTFOLIO_DATA: PortfolioData = {
     ],
     "trainings": [
       {
+        "period": "2026.11 ~ 2026.12",
+        "org": "정보통신산업진흥원 (NIPA) · 수도권 ICT이노베이션스퀘어",
+        "course": "AI융합 (피지컬AI) 로봇 시뮬레이션 실무 과정",
+        "detail": "Ubuntu 24.04 · ROS2 · Gazebo 기반 피지컬AI 실무 온라인 교육 수료 (2026.11.18 ~ 2026.12.02, 총 80시간) · 응용 구현: 3D LiDAR/RTAB-Map SLAM 드론 맵 생성 및 OpenCV·YOLO 이동 인물 추적 드론"
+      },
+      {
+        "period": "2026.10 ~ 2026.11",
+        "org": "한국정보통신기술협회 (TTA)",
+        "course": "ICT 표준 전문가 양성교육 - 인공지능 국제표준화 기본과정",
+        "detail": "인공지능 국제표준화 기본 온라인 교육 수료 (2026.10.28 ~ 2026.11.14, 총 5시간 · 수료일 2026.11.04)"
+      },
+      {
         "period": "2025.07 ~ 2025.12",
         "org": "한국표준협회",
         "course": "[엔비디아] NVIDIA AI Academy",
@@ -334,12 +348,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "org": "이젠아카데미 DX교육센터",
         "course": "V커머스, 브랜드 영상콘텐츠 편집제작",
         "detail": "Premiere Pro, After Effects, Photoshop, Illustrator, 마케팅 및 영상 편집 교육"
-      },
-      {
-        "period": "2023.08 ~ 2023.09",
-        "org": "(재)이노베이션아카데미",
-        "course": "42서울 10기 2차 1개월 집중교육과정",
-        "detail": "자기주도·동료학습 기반 C 프로그래밍 및 알고리즘 집중 과정"
       },
       {
         "period": "2022.11 ~ 2022.12",
@@ -426,7 +434,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
       {
         "group": "Web · System · AI",
-        "items": "React, Node.js, JavaScript, jQuery, PHP, Python, LLM RAG, C#, RDBMS 설계"
+        "items": "React, Node.js, JavaScript, jQuery, PHP, Python, LLM RAG, ROS2 · Gazebo(3D LiDAR SLAM · RTAB-Map · OpenCV/YOLO), Ubuntu 24.04, C#, RDBMS 설계"
       },
       {
         "group": "Media · Office 활용능력",
@@ -469,10 +477,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "num": "02",
         "tabLabel": "가치관 · 도약",
         "title": "가치관과 끊임없는 셀프 테스트",
-        "lead": "공백의 시간을 성찰과 학습 루틴으로 채우고, 배운 기술을 실제 상용 프로덕트 출시까지 연결해 스스로 가능성을 증명했습니다.",
+        "lead": "공백의 시간을 성찰과 학습 루틴으로 채우고, 이후에도 쉬지 않는 온라인 교육 수강과 상용 프로덕트 출시로 스스로 가능성을 증명해 왔습니다.",
         "paragraphs": [
           "코로나 이후 뜻하지 않은 경력 공백기와 이전에 겪어보지 못한 여러 스트레스가 겹치며 긴 인내의 시간을 지나온 적이 있습니다. 쉽지 않은 시기였지만 다시 사회와 현업에서 제 몫을 다하기 위해 스스로를 깊이 돌아보고 삶의 태도를 단단히 다지는 성찰의 시간으로 삼고자 노력했습니다.",
-          "소프트웨어 엔지니어와 메이커는 끊임없이 새로운 기술을 배우고 검증해야 하는 직무이기에, 행동과 완주로 제 가능성을 직접 셀프 테스트했습니다. 42서울 집중교육과정과 V커머스·브랜드 영상편집 과정(GTQ 1급·GTQi 2급 취득), Avalon_iOS 기술 지원 교육을 거쳐, 한국표준협회 NVIDIA AI Academy 과정을 매일 9-to-6 루틴으로 흔들림 없이 수료하며 선택에 대한 책임감과 새로운 분야도 빠르게 흡수할 수 있다는 자신감을 얻었습니다.",
+          "소프트웨어 엔지니어와 메이커는 끊임없이 새로운 기술을 배우고 검증해야 하는 직무이기에, 행동과 완주로 제 가능성을 직접 셀프 테스트했습니다. V커머스·브랜드 영상편집 과정(GTQ 1급·GTQi 2급 취득)과 Avalon_iOS 기술 지원 교육을 거쳐, 한국표준협회 NVIDIA AI Academy 과정을 매일 9-to-6 루틴으로 흔들림 없이 수료하며 선택에 대한 책임감과 새로운 분야도 빠르게 흡수할 수 있다는 자신감을 얻었습니다.",
+          "이러한 학습 루틴은 오프라인 집중 과정이 끝난 뒤에도 멈추지 않았습니다. 개인 프로덕트 개발과 구직 준비를 병행하면서도 공백을 두지 않고 온라인 교육 과정을 쉬지 않고 연이어 수강해 왔습니다. 한국정보통신기술협회(TTA)의 ‘ICT 표준 전문가 양성교육 - 인공지능 국제표준화 기본과정’을 수료해 인공지능 국제표준화의 기본 체계를 익혔고, 곧바로 이어서 정보통신산업진흥원(NIPA) 수도권 ICT이노베이션스퀘어의 ‘AI융합 (피지컬AI) 로봇 시뮬레이션 실무 과정’(80시간)까지 완주하며 ROS2와 로봇 시뮬레이션 분야로 학습 영역을 넓혔습니다. 여기서 배운 내용을 수강에만 그치지 않고 Ubuntu 24.04와 Gazebo 기반 ROS2 환경에서 직접 응용해, 3D LiDAR와 RTAB-Map 라이브러리를 활용한 SLAM 드론 맵 생성과 드론 카메라의 OpenCV·YOLO 탐지로 이동 중인 사람을 따라가는 추적 드론 시뮬레이션까지 구현했습니다. 시기가 비는 틈 없이 스스로 온라인 교육을 찾아 듣고 결과물로 검증해 온 태도는, 낯선 기술이나 새로운 도메인을 마주해도 빠르게 학습해 실무에 적용할 수 있는 저만의 탄탄한 기반이 되었습니다.",
           "나아가 배움에만 머무르지 않고, 일상의 문제를 직접 정의해 App Store에 두 개의 상용 iOS 앱을 정식 출시·운영하고 있습니다. 온디바이스 Vision·CoreML 기반 실시간 AI 카메라 포즈 가이드 앱 ‘PosePik(포즈픽)’과, FSRS 망각곡선 알고리즘·온디바이스 OCR·WidgetKit·watchOS를 아우르는 스마트 플래시카드 앱 ‘Lumio(루미오)’를 기획부터 코드 구현, 실기기 필드 QA, 웹 랜딩 운영까지 1인 풀사이클로 완주하며 매일 성장하고 있습니다."
         ]
       },
@@ -544,7 +553,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
             "role": "플랫폼개발팀 · 선임연구원",
             "companyDesc": "빅데이터 분석 플랫폼 스타트업·벤처 기업",
             "tasks": [
-              "주력 빅데이터 플랫폼 ‘라온 2.0’ 업그레이드 및 프론트엔드 개발",
+              "주력 빅데이터 플랫폼 업그레이드 및 프론트엔드 개발",
               "공식 회사 홈페이지 구축 오픈 및 상시 운영",
               "스타트업 유통 아이디어 공모전 기획서 작성 보조 및 공공 빅데이터 분석 실무 연계"
             ]
@@ -570,7 +579,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "paragraphs": [
           "인공지능 개발자 교육과정에서 AI 기반 반려견 산책·케어 어시스턴트 웹앱(‘구마야 산책가자’) 팀 프로젝트를 수행하며, LLM 챗봇 RAG 파이프라인과 현재 위치 기반 플레이스 지도·마커 클러스터링을 직접 개발하는 동시에 팀 내 QA 리드를 맡았습니다. 과거 수료했던 SW QA 교육과 서버 QC 실무 경험을 바탕으로 총 219개의 테스트케이스(TC)를 설계·수행하고 27건의 결함을 도출했으며, 수정 재검증을 거쳐 PASS율을 87.7%에서 93.2%까지 끌어올린 최종 테스트 결과 보고서를 완성했습니다.",
           "또한 Python과 AI를 학습하며 품질 검증을 자동화로 확장하기 위해 FastAPI + Appium + Android SDK 스택으로 사이드 프로젝트를 단독 구현했습니다. 실제 상용 앱(올리브영)을 타겟으로 단말 제어, 로그인 버튼 탐색·클릭, 계정 및 비밀번호 입력 플로우가 자동으로 수행되도록 구축해 모바일 UI 테스트 자동화의 기반을 직접 확인했습니다.",
-          "입사 후에는 개발 구조에 대한 이해와 집요한 품질 검증 시각을 겸비한 구성원으로서 맡은 업무를 성실히 해내고, 동료들이 언제든 믿고 의지할 수 있는 팀원이 되겠습니다. 이 서재의 포트폴리오에 함께 담은 상용 iOS 앱(PosePik · Lumio), 219건의 QA 산출물 통합 뷰어, 그리고 테스트 자동화 시연 영상도 편히 살펴봐 주시면 감사하겠습니다."
+          "입사 후에도 지금까지 쉬지 않고 온라인 교육과 프로젝트로 역량을 쌓아 온 태도 그대로 꾸준히 배우고 적용하겠습니다. 개발 구조에 대한 이해와 집요한 품질 검증 시각을 겸비한 구성원으로서 맡은 업무를 성실히 해내고, 동료들이 언제든 믿고 의지할 수 있는 팀원이 되겠습니다. 이 서재의 포트폴리오에 함께 담은 상용 iOS 앱(PosePik · Lumio), 219건의 QA 산출물 통합 뷰어, 테스트 자동화 시연 영상, 그리고 ROS2 피지컬AI 드론 시뮬레이션 시연 영상도 편히 살펴봐 주시면 감사하겠습니다."
         ]
       }
     ]
@@ -745,6 +754,57 @@ export const PORTFOLIO_DATA: PortfolioData = {
       ],
       "description": "FastAPI 서버와 Appium을 연동해 Android 스마트폰에서 앱 제어, 로그인 버튼 탐색·클릭, 계정/비밀번호 입력 등 모바일 테스트 시나리오를 자동으로 수행하는 사이드 프로젝트 시연 영상입니다."
     }
+  },
+  "physicalAiShowcase": {
+    "badge": "PHYSICAL AI · ROS2 SIMULATION",
+    "title": "피지컬AI(ROS2) 드론 시뮬레이션 응용 시연",
+    "subtitle": "Ubuntu 24.04 환경의 ROS2와 Gazebo 시뮬레이터에서 3D LiDAR SLAM 맵핑과 OpenCV·YOLO 기반 이동 인물 추적 드론을 직접 응용 구현했습니다.",
+    "metrics": [
+      {
+        "label": "시뮬레이션 환경",
+        "value": "Ubuntu 24.04 · ROS2 · Gazebo"
+      },
+      {
+        "label": "3D 맵핑 스택",
+        "value": "3D LiDAR · SLAM · RTAB-Map"
+      },
+      {
+        "label": "비전 인물 추적",
+        "value": "Drone Camera · OpenCV · YOLO"
+      }
+    ],
+    "demos": [
+      {
+        "id": "ros2-drone-slam-map",
+        "badge": "SLAM · 3D LIDAR MAPPING",
+        "title": "ROS2 시뮬레이션: 드론으로 3D Map 만들기",
+        "youtubeUrl": "https://youtu.be/L_mGnnRir78",
+        "description": "Ubuntu 24.04와 Gazebo 기반 ROS2 시뮬레이션 환경에서 드론에 3D LiDAR 센서를 연동하고, RTAB-Map 라이브러리를 활용한 SLAM으로 주행 공간의 3D 맵을 구축하는 시연 영상입니다.",
+        "techTags": [
+          "#ROS2",
+          "#Gazebo",
+          "#SLAM",
+          "#3DLiDAR",
+          "#RTAB-Map",
+          "#Ubuntu24.04"
+        ]
+      },
+      {
+        "id": "ros2-drone-yolo-tracking",
+        "badge": "OPENCV · YOLO PERSON TRACKING",
+        "title": "ROS2 시뮬레이션: 산책 중인 사람 따라가는 드론",
+        "youtubeUrl": "https://youtu.be/s16hsBfGPR4",
+        "description": "ROS2 · Gazebo 환경의 드론 카메라 영상에서 OpenCV와 YOLO 객체 탐지 모델로 이동 중인 사람을 실시간 인식하고, 대상의 움직임에 맞춰 드론이 자율적으로 따라가도록 구현한 시연 영상입니다.",
+        "techTags": [
+          "#ROS2",
+          "#Gazebo",
+          "#OpenCV",
+          "#YOLO",
+          "#PersonTracking",
+          "#Ubuntu24.04"
+        ]
+      }
+    ]
   },
   "youtubeChannel": {
     "badge": "YOUTUBE CHANNEL · @younghwen",

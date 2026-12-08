@@ -218,6 +218,24 @@ export interface QaPortfolioData {
   };
 }
 
+export interface PhysicalAiDemoItem {
+  id: string;
+  badge: string;
+  title: string;
+  duration?: string;
+  youtubeUrl: string;
+  description: string;
+  techTags?: string[];
+}
+
+export interface PhysicalAiShowcaseData {
+  badge: string;
+  title: string;
+  subtitle: string;
+  metrics?: Array<{ label: string; value: string }>;
+  demos: PhysicalAiDemoItem[];
+}
+
 export interface YoutubeChannelData {
   badge: string;
   name: string;
@@ -246,6 +264,7 @@ export interface PortfolioData {
   iosApps: IosAppItem[];
   featuredVideo: FeaturedVideoData;
   qaPortfolio: QaPortfolioData;
+  physicalAiShowcase?: PhysicalAiShowcaseData;
   youtubeChannel: YoutubeChannelData;
   videoArchive: VideoArchiveItem[];
 }

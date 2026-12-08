@@ -51,6 +51,8 @@ function renderPanel1Html(): string {
   const p = PORTFOLIO_DATA.profile;
   const li = PORTFOLIO_DATA.linkedinProfile;
   const linkedinHref = sanitizeUrl(p.linkedinUrl);
+  const trainingCount = PORTFOLIO_DATA.resumeData?.trainings?.length ?? 11;
+  const certCount = PORTFOLIO_DATA.resumeData?.certifications?.length ?? 7;
 
   const highlightsHtml = p.highlights
     .map(
@@ -162,7 +164,7 @@ function renderPanel1Html(): string {
     `<h4 class="doc-card-title">공식 이력서 (웹 열람)</h4>` +
     `<span class="mono-badge">RESUME</span>` +
     `</div>` +
-    `<p class="doc-card-sub">인적 프로필, 4년+ 실무 및 상용 iOS 경력, 학력·대외활동, 직업훈련 10건, 자격증 7종을 웹에서 바로 확인합니다.</p>` +
+    `<p class="doc-card-sub">인적 프로필, 4년+ 실무 및 상용 iOS 경력, 학력·대외활동, 직업훈련 ${trainingCount}건, 자격증 ${certCount}종을 웹에서 바로 확인합니다.</p>` +
     `<button type="button" class="btn-brass-solid" data-open-resume="candle_1_panel">이력서 바로 보기 ✦</button>` +
     `</div>` +
     `<div class="doc-card">` +
@@ -405,6 +407,70 @@ function renderPanel3Html(): string {
       `</div>`
     : '';
 
+  const physicalAi = PORTFOLIO_DATA.physicalAiShowcase;
+  let physicalAiHtml = '';
+  if (physicalAi && Array.isArray(physicalAi.demos) && physicalAi.demos.length) {
+    const paMetricsHtml = (physicalAi.metrics || [])
+      .map(
+        (m) =>
+          `<div class="qa-metric-box"><span class="qa-metric-label">${escapeHtml(
+            m.label
+          )}</span><span class="qa-metric-value">${escapeHtml(m.value)}</span></div>`
+      )
+      .join('');
+
+    const paDemosHtml = physicalAi.demos
+      .map((demo) => {
+        const ytId = extractYouTubeId(demo.youtubeUrl);
+        const thumbUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : getFallbackVideoThumbSvg(demo.title);
+        const fallback = getFallbackVideoThumbSvg(demo.title);
+        const tagsHtml = (demo.techTags || []).map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('');
+
+        return (
+          `<article class="physical-ai-demo-card">` +
+          `<button type="button" class="video-thumb-btn" data-play-video="${escapeHtml(
+            demo.youtubeUrl
+          )}" data-video-title="${escapeHtml(
+            demo.title
+          )}" data-video-section="physical_ai_demo" aria-label="${escapeHtml(demo.title)} 시연 영상 재생">` +
+          `<img class="video-thumb-img" src="${thumbUrl}" alt="${escapeHtml(
+            demo.title
+          )} 썸네일" width="480" height="360" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';">` +
+          `<span class="video-play-halo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>` +
+          (demo.duration ? `<span class="video-duration-pill">${escapeHtml(demo.duration)}</span>` : '') +
+          `</button>` +
+          `<div class="physical-ai-demo-body">` +
+          `<span class="mono-badge">${escapeHtml(demo.badge)}</span>` +
+          `<h4>${escapeHtml(demo.title)}</h4>` +
+          `<p class="qa-demo-desc">${escapeHtml(demo.description)}</p>` +
+          `<div class="tag-list">${tagsHtml}</div>` +
+          `<div class="qa-demo-actions">` +
+          `<button type="button" class="btn-brass-solid" data-play-video="${escapeHtml(
+            demo.youtubeUrl
+          )}" data-video-title="${escapeHtml(
+            demo.title
+          )}" data-video-section="physical_ai_demo">시연 영상 재생 ▶</button>` +
+          `</div>` +
+          `</div>` +
+          `</article>`
+        );
+      })
+      .join('');
+
+    physicalAiHtml =
+      `<div class="qa-card physical-ai-card">` +
+      `<div class="qa-header-row">` +
+      `<div>` +
+      `<span class="mono-badge">${escapeHtml(physicalAi.badge)}</span>` +
+      `<h3>${escapeHtml(physicalAi.title)}</h3>` +
+      `<p class="qa-subtitle">${escapeHtml(physicalAi.subtitle)}</p>` +
+      `</div>` +
+      `</div>` +
+      (paMetricsHtml ? `<div class="qa-metrics-grid">${paMetricsHtml}</div>` : '') +
+      `<div class="physical-ai-demo-grid">${paDemosHtml}</div>` +
+      `</div>`;
+  }
+
   return (
     `<div class="vision-qa-stack">` +
     `<div class="featured-video-card">` +
@@ -449,6 +515,7 @@ function renderPanel3Html(): string {
     `<div class="accordion-body" id="acc-qa-summary" hidden><ul class="detail-list">${qaDetailsHtml}</ul></div>` +
     `</div>` +
     `</div>` +
+    physicalAiHtml +
     `</div>`
   );
 }
